@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="abertura">
+  <h1>Registros do laboratório</h1>
+  <p>Artigos, tutoriais, notícias e dicas sobre o universo Half-Life.</p>
+</section>
+
+<div class="filtros">
+  <nav aria-label="Categorias">
+    <a href="{{ url_for('index') }}" class="{{ 'ativo' if not categoria }}">Todos</a>
+    {% for c in categorias %}
+    <a href="{{ url_for('index', categoria=c) }}" class="{{ 'ativo' if c == categoria }}">{{ c }}</a>
+    {% endfor %}
+  </nav>
+  <form method="get" role="search">
+    {% if categoria %}<input type="hidden" name="categoria" value="{{ categoria }}">{% endif %}
+    <input type="search" name="q" value="{{ busca }}" placeholder="Buscar nos arquivos" aria-label="Buscar">
+    <button>Buscar</button>
+  </form>
+</div>
+
+{% if artigos %}
+<div class="grade">
+  {% for a in artigos %}
+  <article class="cartao">
+    <p class="meta"><span class="etiqueta">{{ a.categoria }}</span> {{ a.criado_em|data_br }}</p>
+    <h2><a href="{{ url_for('artigo', artigo_id=a.id) }}">{{ a.titulo }}</a></h2>
+    <p>{{ a.resumo }}</p>
+    <p class="meta">por {{ a.autor }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="vazio">Nenhum registro encontrado. <a href="{{ url_for('index') }}">Ver todos</a></p>
+{% endif %}
+{% endblock %}

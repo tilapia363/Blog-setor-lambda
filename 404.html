@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Não encontrado · Setor Lambda{% endblock %}
+{% block conteudo %}
+<section class="painel estreito">
+  <h1>Erro 404</h1>
+  <p>Este registro se perdeu na cascata de ressonância.</p>
+  <a href="{{ url_for('index') }}">Voltar ao início</a>
+</section>
+{% endblock %}

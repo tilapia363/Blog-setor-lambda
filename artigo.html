@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ artigo.titulo }} · Setor Lambda{% endblock %}
+{% block conteudo %}
+<article class="leitura">
+  <a href="{{ url_for('index') }}">&larr; Voltar aos arquivos</a>
+  <p class="meta"><span class="etiqueta">{{ artigo.categoria }}</span> {{ artigo.criado_em|data_br }} · por {{ artigo.autor }}</p>
+  <h1>{{ artigo.titulo }}</h1>
+  <p class="resumo">{{ artigo.resumo }}</p>
+  {{ artigo.conteudo|formatar }}
+
+  {% if session.admin %}
+  <form method="post" action="{{ url_for('excluir', artigo_id=artigo.id) }}"
+        onsubmit="return confirm('Excluir este artigo?')">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="perigo">Excluir artigo</button>
+  </form>
+  {% endif %}
+</article>
+{% endblock %}

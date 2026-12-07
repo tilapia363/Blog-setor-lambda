@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Nova publicação · Setor Lambda{% endblock %}
+{% block conteudo %}
+<section class="painel">
+  <h1>Nova publicação</h1>
+  {% for erro in erros %}<p class="aviso aviso-erro" role="alert">{{ erro }}</p>{% endfor %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+
+    <label for="titulo">Título</label>
+    <input id="titulo" name="titulo" value="{{ dados.titulo }}" maxlength="{{ limites.titulo }}" required>
+
+    <div class="linha">
+      <div>
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria" required>
+          <option value="">Selecione</option>
+          {% for c in categorias %}
+          <option {{ 'selected' if c == dados.categoria }}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="autor">Autor</label>
+        <input id="autor" name="autor" value="{{ dados.autor }}" maxlength="{{ limites.autor }}" required>
+      </div>
+    </div>
+
+    <label for="resumo">Resumo</label>
+    <textarea id="resumo" name="resumo" rows="2" maxlength="{{ limites.resumo }}" required>{{ dados.resumo }}</textarea>
+
+    <label for="conteudo">Conteúdo</label>
+    <textarea id="conteudo" name="conteudo" rows="14" maxlength="{{ limites.conteudo }}" required>{{ dados.conteudo }}</textarea>
+    <p class="meta">Linha em branco separa parágrafos. Use "## " para subtítulo e "- " para lista.</p>
+
+    <button>Publicar artigo</button>
+  </form>
+</section>
+{% endblock %}
